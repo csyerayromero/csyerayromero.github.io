@@ -30,7 +30,10 @@ async function loadProjects() {
 
 async function loadMarkdown(filename) {
   const response = await fetch(`projects/${encodeURIComponent(filename)}`);
-  if (!response.ok) return null;
+  if (!response.ok) {
+    console.error("Failed to load:", response.url, response.status);
+    return null;
+}
   const source = await response.text();
   return parseProjectMarkdown(source, filename);
 }
