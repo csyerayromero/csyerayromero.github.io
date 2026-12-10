@@ -225,4 +225,3 @@ function escapeHTML(value) {
 }
 
 loadProjects();
-setInterval(enrichGithubCards, 2500);

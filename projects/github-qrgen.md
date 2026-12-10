@@ -1,7 +1,7 @@
 ---
 type: github
 title: QR Code Generator
-category: Development
+category: Coding
 date: 2026
 description: Genera QRs con logos. Construido para y usado en "La ruta del venado", un proyecto del ayuntamiento de Algar.
 url: https://github.com/csyerayromero/qrgen

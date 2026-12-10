@@ -1,7 +1,7 @@
 ---
 type: instagram
 title: Cartel Día de la Constitución
-category: Graphic Design
+category: Diseño gráfico
 date: 2026
 description: El diseño para el post del día de la constitución española de las redes del ayuntamiento de Algar.
 url: https://www.instagram.com/share/Hn5H49q-g

@@ -1,7 +1,7 @@
 ---
 type: instagram
 title: Cartel Día de la Bandera de Andalucía
-category: Graphic Design
+category: Diseño gráfico
 date: 2026
 description: Diseño del cartel del día de la Bandera de Andalucía para el post de las redes del Ayuntamiento de Algar
 url: https://www.instagram.com/share/FKrRU222r
