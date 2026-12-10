@@ -9,5 +9,5 @@ repo: aytoalgar.github.io
 image: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200
 image_alt: Circuit board close-up
 link_label: View repository ↗
-tags: [QR, Open Source, GitHub]
+tags: [GitHub]
 ---
