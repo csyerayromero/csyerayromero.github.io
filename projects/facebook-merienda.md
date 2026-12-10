@@ -1,7 +1,7 @@
 ---
 type: Facebook
 title: Cartel Merienda Navideña
-category: Graphic Design
+category: Diseño gráfico
 date: 2026
 description: Diseño de un cartel para el post de las redes del Ayuntamiento de Algar de una merienda navideña para los mayores, organizada en el pueblo.
 url: https://www.facebook.com/photo?fbid=1489610863316794&set=a.416012830676608
