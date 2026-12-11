@@ -8,6 +8,6 @@ url: https://www.instagram.com/share/Hn5H49q-g
 image: images/constitucion.png
 image_alt: Diseño del día de la Constitución Española
 link_label: View Instagram post ↗
-tags: [Graphic Design, Instagram, Ayuntamiento de Algar]
+tags: [Graphic Design, Instagram, AyuntamientoAlgar]
 ---
 This is a custom portfolio card, not an Instagram embed. The image is hosted separately, while the link points to the original public Instagram post. This gives you control over the card's appearance and avoids relying on Instagram's embed layout.
