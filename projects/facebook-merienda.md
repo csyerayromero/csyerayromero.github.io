@@ -8,5 +8,5 @@ url: https://www.facebook.com/photo?fbid=1489610863316794&set=a.416012830676608
 image: images/merienda.png
 image_alt: Cartel de la merienda navideña 
 link_label: View Instagram post ↗
-tags: [Graphic Design, Facebook]
+tags: [Graphic Design, Facebook, Ayuntamiento de Algar]
 ---
