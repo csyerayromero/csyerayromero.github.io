@@ -223,6 +223,8 @@ function openDetails(project) {
 }
 
 async function enrichGitHubCards() {
+  // TODO
+  return;
   const stats = [...document.querySelectorAll(".github-stats[data-repo]")];
   for (const element of stats) {
     try {

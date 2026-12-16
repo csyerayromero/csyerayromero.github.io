@@ -7,6 +7,6 @@ description: El diseño para el post del día de la constitución española de l
 url: https://www.instagram.com/share/Hn5H49q-g
 image: images/constitucion.png
 image_alt: Diseño del día de la Constitución Española
-link_label: View Instagram post ↗
+link_label: Instagram post ↗
 tags: [Graphic Design, Instagram, AyuntamientoAlgar]
 ---
