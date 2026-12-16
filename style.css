@@ -3,10 +3,10 @@
   --bg: #111210;
   --panel: #1a1b18;
   --panel-hover: #20211d;
-  --text: #f0efe9;
+  --accent: #00a0a0;
   --muted: #9a9b91;
   --line: #30312b;
-  --accent: #c7a77b;
+  --text: #c0c0c0;
   --max: 1240px;
 }
 * {
