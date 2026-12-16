@@ -337,6 +337,24 @@ h2 {
   gap: 20px;
   margin-top: 25px;
 }
+
+/* Programming languages */
+
+.language-mark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  background: linear-gradient(135deg, #292a24, #171814);
+}
+
+.language-logo {
+  padding-top: 0;
+  padding-right: 2em;
+  padding-left: 2em;
+}
 @media (max-width: 900px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
