@@ -355,6 +355,94 @@ h2 {
   padding-right: 2em;
   padding-left: 2em;
 }
+
+/* Sidebar */
+
+.tech-sidebar {
+  position: fixed;
+  top: 77px; /* below the header */
+  right: 0;
+  bottom: 0;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+}
+.tech-list {
+  flex-shrink: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: tech-scroll 20s linear infinite;
+}
+
+.tech-list li {
+  width: 44px;
+  margin: 20px 0;
+}
+.tech-list svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.tech-sidebar:hover .tech-list {
+  animation-play-state: paused;
+}
+@keyframes tech-scroll {
+  to {
+    transform: translateY(-100%);
+  }
+}
+body:has(.tech-sidebar) main {
+  width: min(var(--max), calc(88% - 96px));
+}
+
+@media (max-width: 900px) {
+  .tech-sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tech-list {
+    flex-direction: row;
+    min-width: 100%;
+    min-height: 0;
+    padding: 14px 0;
+    animation-name: tech-scroll-x;
+  }
+  .tech-list li {
+    width: 32px;
+    margin: 0 20px;
+  }
+  .tech-list svg {
+    width: 32px;
+    height: 32px;
+  }
+  body:has(.tech-sidebar) main {
+    width: 90%;
+  }
+}
+@keyframes tech-scroll-x {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-list {
+    animation: none;
+  }
+}
+
 @media (max-width: 900px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
