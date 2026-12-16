@@ -8,15 +8,18 @@ let projects = [];
 let activeFilter = "all";
 
 document.querySelector("#year").textContent = new Date().getFullYear();
-document.querySelector("#dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
+document
+  .querySelector("#dialog-close")
+  .addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
 async function loadProjects() {
   try {
     const response = await fetch("projects/index.json");
-    if (!response.ok) throw new Error(`Could not load project index (${response.status})`);
+    if (!response.ok)
+      throw new Error(`Could not load project index (${response.status})`);
     const filenames = await response.json();
     projects = await Promise.all(filenames.map(loadMarkdown));
     projects = projects.filter(Boolean);
@@ -33,14 +36,16 @@ async function loadMarkdown(filename) {
   if (!response.ok) {
     console.error("Failed to load:", response.url, response.status);
     return null;
-}
+  }
   const source = await response.text();
   return parseProjectMarkdown(source, filename);
 }
 
 // Small front-matter + Markdown reader; deliberately dependency-free.
 function parseProjectMarkdown(source, filename) {
-  const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n)?([\s\S]*)$/);
+  const match = source.match(
+    /^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n)?([\s\S]*)$/,
+  );
   if (!match) throw new Error(`${filename} is missing its --- front matter.`);
   const data = {};
   for (const line of match[1].split(/\r?\n/)) {
@@ -49,7 +54,11 @@ function parseProjectMarkdown(source, filename) {
     const key = line.slice(0, separator).trim();
     let value = line.slice(separator + 1).trim();
     if (value.startsWith("[") && value.endsWith("]")) {
-      value = value.slice(1, -1).split(",").map(item => item.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+      value = value
+        .slice(1, -1)
+        .split(",")
+        .map((item) => item.trim().replace(/^["']|["']$/g, ""))
+        .filter(Boolean);
     } else {
       value = value.replace(/^["']|["']$/g, "");
     }
@@ -62,16 +71,23 @@ function parseProjectMarkdown(source, filename) {
 }
 
 function buildFilters() {
-  const categories = [...new Set(projects.map(project => project.category).filter(Boolean))].sort();
+  const categories = [
+    ...new Set(projects.map((project) => project.category).filter(Boolean)),
+  ].sort();
   filters.innerHTML = "";
-  [["all", "All"], ...categories.map(category => [category, category])].forEach(([value, label]) => {
+  [
+    ["all", "All"],
+    ...categories.map((category) => [category, category]),
+  ].forEach(([value, label]) => {
     const button = document.createElement("button");
     button.className = `filter${value === activeFilter ? " is-active" : ""}`;
     button.dataset.filter = value;
     button.textContent = label;
     button.addEventListener("click", () => {
       activeFilter = value;
-      filters.querySelectorAll("button").forEach(item => item.classList.toggle("is-active", item === button));
+      filters
+        .querySelectorAll("button")
+        .forEach((item) => item.classList.toggle("is-active", item === button));
       renderProjects();
     });
     filters.appendChild(button);
@@ -79,14 +95,16 @@ function buildFilters() {
 }
 
 function renderProjects() {
-  const visible = projects.filter(project => activeFilter === "all" || project.category === activeFilter);
+  const visible = projects.filter(
+    (project) => activeFilter === "all" || project.category === activeFilter,
+  );
   count.textContent = `${String(visible.length).padStart(2, "0")} ITEMS`;
   grid.innerHTML = "";
   if (!visible.length) {
     grid.innerHTML = '<p class="empty-state">Nothing in this category yet.</p>';
     return;
   }
-  visible.forEach(project => grid.appendChild(createCard(project)));
+  visible.forEach((project) => grid.appendChild(createCard(project)));
 }
 
 function createCard(project) {
@@ -106,6 +124,12 @@ function createCard(project) {
     image.src = project.image;
     image.alt = project.image_alt || project.title;
     image.loading = "lazy";
+    imageLink.appendChild(image);
+  } else if (project.embed) {
+    const image = document.createElement("blockquote");
+    image.className = "card-image";
+    image.src = project.embed;
+    image.alt = project.image_alt || project.title;
     imageLink.appendChild(image);
   } else {
     const placeholder = document.createElement("div");
@@ -135,7 +159,7 @@ function createCard(project) {
 
   const tags = document.createElement("div");
   tags.className = "card-tags";
-  project.tags.forEach(tag => {
+  project.tags.forEach((tag) => {
     const item = document.createElement("span");
     item.className = "tag";
     item.textContent = tag;
@@ -208,7 +232,9 @@ async function enrichGitHubCards() {
   const stats = [...document.querySelectorAll(".github-stats[data-repo]")];
   for (const element of stats) {
     try {
-      const response = await fetch(`https://api.github.com/repos/${element.dataset.repo}`);
+      const response = await fetch(
+        `https://api.github.com/repos/${element.dataset.repo}`,
+      );
       if (!response.ok) continue;
       const repo = await response.json();
       element.textContent = `${repo.language || "Code"}`;
@@ -219,9 +245,17 @@ async function enrichGitHubCards() {
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
+  return String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char],
+  );
 }
 
 loadProjects();
