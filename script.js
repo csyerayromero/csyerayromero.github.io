@@ -125,12 +125,6 @@ function createCard(project) {
     image.alt = project.image_alt || project.title;
     image.loading = "lazy";
     imageLink.appendChild(image);
-  } else if (project.embed) {
-    const image = document.createElement("blockquote");
-    image.className = "card-image";
-    image.src = project.embed;
-    image.alt = project.image_alt || project.title;
-    imageLink.appendChild(image);
   } else {
     const placeholder = document.createElement("div");
     placeholder.className = "image-placeholder";
